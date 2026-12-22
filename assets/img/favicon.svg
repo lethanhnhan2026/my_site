@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Trang Học Liệu — Lê Thanh Nhàn">
+  <rect width="64" height="64" fill="#004b87"/>
+  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <path d="M14 20h5.5v18.5H29V44H14V20zm19 24V20h5.2L45 34.8V20h5v24h-5.2L38 29.2V44h-5z" fill="#ffffff"/>
+</svg>

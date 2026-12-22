@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lịch giảng dạy học phần STAT2001 cho lớp N06 và N07, học kỳ Spring 2026–2027.">
+  <meta name="author" content="Lê Thanh Nhàn">
+  <meta name="theme-color" content="#004b87">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://lethanhnhan2026.github.io/stat2001_site/teaching/stat2001/schedule.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Trang Học Liệu — Lê Thanh Nhàn">
+  <meta property="og:title" content="Lịch giảng dạy | STAT2001 — Thống kê trong kinh tế và kinh doanh">
+  <meta property="og:description" content="Lịch 15 buổi lớp N06 và 21 buổi lớp N07 học kỳ Spring 2026–2027, có bộ lọc và liên kết trực tiếp tới slide.">
+  <meta property="og:url" content="https://lethanhnhan2026.github.io/stat2001_site/teaching/stat2001/schedule.html">
+  <meta name="twitter:card" content="summary">
+  <title>Lịch giảng dạy | STAT2001 — Thống kê trong kinh tế và kinh doanh</title>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/be-vietnam-pro-v12-latin_vietnamese-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/be-vietnam-pro-v12-latin_vietnamese-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/lora-v37-latin_vietnamese-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script src="../../assets/vendor/katex/katex.min.js" defer></script>
+  <script src="../../assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/js/site-header.js" defer></script>
+  <script src="../../assets/js/site-course-info.js" defer></script>
+  <script src="../../assets/js/site-footer.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/data/official-docs.js" defer></script>
+  <script src="../../assets/js/data/schedule.js" defer></script>
+  <script src="../../assets/js/modules/schedule.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <header class="masthead" data-site-header data-site-home="../../index.html" data-site-crumb="Trang chủ|../../index.html;Giảng dạy|../index.html;STAT2001">
+    <div class="masthead-inner">
+      <h1 class="course-title"><a href="../../index.html">Trang Học Liệu</a></h1>
+      <p class="course-subtitle">Lê Thanh Nhàn</p>
+      <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../../index.html">Trang chủ</a></li><li><a href="../index.html">Giảng dạy</a></li><li><span aria-current="page">STAT2001</span></li></ol></nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <nav class="left-nav" aria-label="Điều hướng học phần">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Tổng quan</a></li>
+        <li><a class="nav-link" href="syllabus.html">Đề cương</a></li>
+        <li><a class="nav-link" href="schedule.html" aria-current="page">Lịch giảng dạy</a></li>
+        <li><a class="nav-link" href="materials.html">Tài liệu chính thức</a></li>
+        <li><a class="nav-link" href="resources.html">Tài liệu bổ trợ</a></li>
+        <li><a class="nav-link" href="pretest.html">Kiểm tra đầu vào</a></li>
+        <li><a class="nav-link" href="calculator.html">Công cụ tính toán</a></li>
+      </ul>
+      <button type="button" class="print-btn" data-print>In trang này</button>
+    </nav>
+
+    <main id="main-content" class="main-col">
+      <h2 class="page-heading">Lịch giảng dạy (Spring 2026–2027)</h2>
+
+      <div class="controls-bar">
+        <div class="btn-group" role="group" aria-label="Lọc theo lớp học phần">
+          <button type="button" class="flat-btn active" data-sched="N06" aria-pressed="true">Lớp N06 (15 buổi &middot; 45 tiết)</button>
+          <button type="button" class="flat-btn" data-sched="N07" aria-pressed="false">Lớp N07 (21 buổi &middot; 45 tiết)</button>
+          <button type="button" class="flat-btn" data-sched="ALL" aria-pressed="false">Cả hai lớp (36 buổi)</button>
+        </div>
+        <input type="search" id="scheduleSearch" class="flat-input" placeholder="Tìm chương, ngày hoặc kiểm tra..." aria-label="Tìm chương, ngày hoặc kiểm tra" autocomplete="off">
+      </div>
+
+      <p id="scheduleMeta" class="results-meta" role="status" aria-live="polite"></p>
+
+      <div class="notice-bar">
+        <strong>Nghỉ Tết Nguyên đán:</strong> 01/02/2027 – 14/02/2027 (02 tuần, không có buổi học trực tiếp).
+      </div>
+
+      <noscript>
+        <div class="notice-bar">Trang này dùng JavaScript để hiển thị và lọc lịch giảng dạy. Vui lòng bật JavaScript trong trình duyệt.</div>
+      </noscript>
+
+      <div id="scheduleContainer"></div>
+
+      <p class="footnote">
+        <strong>Khung giờ tiết sáng:</strong> Tiết 1: 07:00–07:50 &nbsp;|&nbsp; Tiết 2: 07:55–08:45 &nbsp;|&nbsp; Tiết 3: 08:50–09:40 &nbsp;|&nbsp; Tiết 4: 09:45–10:35 &nbsp;|&nbsp; Tiết 5: 10:40–11:30 &nbsp;|&nbsp; Tiết 6: 11:35–12:25.
+      </p>
+    </main>
+
+    <aside class="right-info" aria-label="Thông tin học phần" data-course-info>
+      <h2 class="info-title">THÔNG TIN HỌC PHẦN</h2>
+      <div class="info-item">
+        <span class="info-key">Mã học phần</span>
+        <span class="info-val">STAT2001</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Số tín chỉ</span>
+        <span class="info-val">3 (42 LT &middot; 3 BT/TL &middot; 90 tự học)</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Học trước</span>
+        <span class="info-val">Toán kinh tế — CALC2001</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Ngôn ngữ</span>
+        <span class="info-val">Tiếng Việt</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Học kỳ</span>
+        <span class="info-val">04/01 – 28/03/2027</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Nghỉ Tết</span>
+        <span class="info-val">01/02 – 14/02/2027</span>
+      </div>
+      <a class="drive-link-btn" href="https://drive.google.com/drive/folders/1MWsn1I62widkCYgxiBtGS6F8Mi5v9zz6" target="_blank" rel="noopener noreferrer">Mở thư mục Drive (Slides)</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      &copy; 2026&ndash;2027 Lê Thanh Nhàn &middot; Khoa Đại Cương, Trường Đại học CMC
+    </div>
+  </footer>
+</body>
+</html>

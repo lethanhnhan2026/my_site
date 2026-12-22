@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Công cụ tính thống kê mô tả, vẽ biểu đồ hộp Boxplot và bảng tra nhanh ước lượng, kiểm định học phần STAT2001.">
+  <meta name="author" content="Lê Thanh Nhàn">
+  <meta name="theme-color" content="#004b87">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://lethanhnhan2026.github.io/stat2001_site/teaching/stat2001/calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Trang Học Liệu — Lê Thanh Nhàn">
+  <meta property="og:title" content="Công cụ tính toán | STAT2001 — Thống kê trong kinh tế và kinh doanh">
+  <meta property="og:description" content="Máy tính thống kê mô tả kèm biểu đồ hộp Boxplot SVG và bảng tra nhanh công thức ước lượng, kiểm định Chương 8–11.">
+  <meta property="og:url" content="https://lethanhnhan2026.github.io/stat2001_site/teaching/stat2001/calculator.html">
+  <meta name="twitter:card" content="summary">
+  <title>Công cụ tính toán | STAT2001 — Thống kê trong kinh tế và kinh doanh</title>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/be-vietnam-pro-v12-latin_vietnamese-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/be-vietnam-pro-v12-latin_vietnamese-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/lora-v37-latin_vietnamese-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script src="../../assets/vendor/katex/katex.min.js" defer></script>
+  <script src="../../assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/js/site-header.js" defer></script>
+  <script src="../../assets/js/site-course-info.js" defer></script>
+  <script src="../../assets/js/site-footer.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/modules/calculator.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <header class="masthead" data-site-header data-site-home="../../index.html" data-site-crumb="Trang chủ|../../index.html;Giảng dạy|../index.html;STAT2001">
+    <div class="masthead-inner">
+      <h1 class="course-title"><a href="../../index.html">Trang Học Liệu</a></h1>
+      <p class="course-subtitle">Lê Thanh Nhàn</p>
+      <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../../index.html">Trang chủ</a></li><li><a href="../index.html">Giảng dạy</a></li><li><span aria-current="page">STAT2001</span></li></ol></nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <nav class="left-nav" aria-label="Điều hướng học phần">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Tổng quan</a></li>
+        <li><a class="nav-link" href="syllabus.html">Đề cương</a></li>
+        <li><a class="nav-link" href="schedule.html">Lịch giảng dạy</a></li>
+        <li><a class="nav-link" href="materials.html">Tài liệu chính thức</a></li>
+        <li><a class="nav-link" href="resources.html">Tài liệu bổ trợ</a></li>
+        <li><a class="nav-link" href="pretest.html">Kiểm tra đầu vào</a></li>
+        <li><a class="nav-link" href="calculator.html" aria-current="page">Công cụ tính toán</a></li>
+      </ul>
+      <button type="button" class="print-btn" data-print>In trang này</button>
+    </nav>
+
+    <main id="main-content" class="main-col">
+      <h2 class="page-heading">Công cụ tính toán thống kê mô tả &amp; Bảng tra kiểm định</h2>
+
+      <h3 class="sec-heading">1. Máy tính thống kê mô tả &amp; Biểu đồ hộp (Boxplot)</h3>
+      <p class="muted tight-top">Nhập các giá trị số cách nhau bởi dấu phẩy, chấm phẩy, khoảng trắng hoặc xuống dòng (hỗ trợ dán cột từ Excel có dấu phẩy thập phân; nhấn <code>Ctrl+Enter</code> để tính nhanh).</p>
+
+      <div class="btn-group" style="margin-bottom:6px;">
+        <button type="button" class="flat-btn" data-preset="bai21">Nạp Bài 2.1 (15 số — Thời gian xem QC)</button>
+        <button type="button" class="flat-btn" data-preset="cau1">Nạp Câu 1 Pre-test (Outlier)</button>
+        <button type="button" class="flat-btn" id="clearCalculatorBtn">Xóa</button>
+      </div>
+
+      <label for="calcInput" class="muted" style="display:block; margin-top:8px;">Dãy số liệu</label>
+      <textarea id="calcInput" class="flat-textarea mono" placeholder="Ví dụ: 12, 20, 18, 22, 15, 30, 25, 28, 19, 24, 17, 21, 23, 16, 26">12, 20, 18, 22, 15, 30, 25, 28, 19, 24, 17, 21, 23, 16, 26</textarea>
+      <div class="calc-actions">
+        <button type="button" class="flat-btn primary" id="runCalculatorBtn">Tính toán</button>
+        <button type="button" class="flat-btn" id="copyCalculatorBtn">Sao chép kết quả</button>
+        <span id="calcErr" class="calc-error" role="status" aria-live="polite"></span>
+        <span id="calcStatus" class="calc-status" role="status" aria-live="polite"></span>
+        <span id="calcNote" class="calc-note" role="status" aria-live="polite"></span>
+      </div>
+
+      <noscript>
+        <div class="notice-bar">Máy tính thống kê cần JavaScript để hoạt động. Bảng tra kiểm định bên dưới vẫn xem được khi tắt JavaScript.</div>
+      </noscript>
+
+      <div id="boxplotArea" class="boxplot-wrap"></div>
+      <div id="calcTableWrap" class="table-wrap" aria-live="polite"></div>
+
+      <p class="footnote">
+        Phương pháp tính tứ phân vị: <strong>Trung vị hai nửa mẫu</strong> (Tukey/THPT Việt Nam) — đảm bảo khớp trực tiếp với các ví dụ sách giáo khoa THPT và Câu 1 bài kiểm tra đầu vào (<span class="math">\([5, 6, 7, 8, 9, 10, 20]\)</span> cho <span class="math">\(Q_1 = 6,\; M_e = 8,\; Q_3 = 10,\; \mathrm{IQR} = 4\)</span>).
+      </p>
+
+      <h3 class="sec-heading">2. Bảng tra nhanh phương pháp ước lượng &amp; kiểm định (Chương 8–11)</h3>
+      <div class="table-wrap">
+        <table class="ocw-table">
+          <thead>
+            <tr>
+              <th>Bài toán</th>
+              <th>Điều kiện</th>
+              <th>Công thức thống kê</th>
+              <th class="center">Bậc tự do (df)</th>
+              <th class="center">Chương</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>KTC trung bình <span class="math">\(\mu\)</span></td>
+              <td>Biết <span class="math">\(\sigma\)</span> tổng thể</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle \bar{x} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\)</span></td>
+              <td class="center">—</td>
+              <td class="center">Ch. 8</td>
+            </tr>
+            <tr>
+              <td>KTC trung bình <span class="math">\(\mu\)</span></td>
+              <td>Chưa biết <span class="math">\(\sigma\)</span> (dùng <span class="math">\(s\)</span>)</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle \bar{x} \pm t_{\alpha/2,\,df}\frac{s}{\sqrt{n}}\)</span></td>
+              <td class="center"><span class="math">\(n - 1\)</span></td>
+              <td class="center">Ch. 8</td>
+            </tr>
+            <tr>
+              <td>KTC tỷ lệ <span class="math">\(\pi\)</span></td>
+              <td><span class="math">\(n\hat{p} \ge 5,\; n(1-\hat{p}) \ge 5\)</span></td>
+              <td class="formula-cell"><span class="math">\(\displaystyle \hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}\)</span></td>
+              <td class="center">—</td>
+              <td class="center">Ch. 8</td>
+            </tr>
+            <tr>
+              <td>Kiểm định 1 mẫu <span class="math">\(\mu\)</span> (biết <span class="math">\(\sigma\)</span>)</td>
+              <td>Chuẩn hoặc <span class="math">\(n\)</span> lớn</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}\)</span></td>
+              <td class="center">—</td>
+              <td class="center">Ch. 9</td>
+            </tr>
+            <tr>
+              <td>Kiểm định 1 mẫu <span class="math">\(\mu\)</span> (chưa biết <span class="math">\(\sigma\)</span>)</td>
+              <td>Chuẩn hoặc <span class="math">\(n\)</span> lớn</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}\)</span></td>
+              <td class="center"><span class="math">\(n - 1\)</span></td>
+              <td class="center">Ch. 9</td>
+            </tr>
+            <tr>
+              <td>Kiểm định 1 mẫu tỷ lệ <span class="math">\(\pi\)</span></td>
+              <td><span class="math">\(n\pi_0 \ge 5,\; n(1-\pi_0) \ge 5\)</span></td>
+              <td class="formula-cell"><span class="math">\(\displaystyle z = \frac{\hat{p} - \pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}\)</span></td>
+              <td class="center">—</td>
+              <td class="center">Ch. 9</td>
+            </tr>
+            <tr>
+              <td>2 mẫu độc lập (<span class="math">\(\sigma_1^2 = \sigma_2^2\)</span>)</td>
+              <td>Pooled <span class="math">\(t\)</span>-test</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle t = \frac{\bar{x}_1 - \bar{x}_2}{s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}\)</span></td>
+              <td class="center"><span class="math">\(n_1 + n_2 - 2\)</span></td>
+              <td class="center">Ch. 10</td>
+            </tr>
+            <tr>
+              <td>2 mẫu độc lập (<span class="math">\(\sigma_1^2 \ne \sigma_2^2\)</span>)</td>
+              <td>Welch <span class="math">\(t\)</span>-test</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}\)</span></td>
+              <td class="center">Welch–Satterthwaite</td>
+              <td class="center">Ch. 10</td>
+            </tr>
+            <tr>
+              <td>2 mẫu ghép cặp (trước–sau)</td>
+              <td>Paired <span class="math">\(t\)</span>-test</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle t = \frac{\bar{d}}{s_d / \sqrt{n}}\)</span></td>
+              <td class="center"><span class="math">\(n - 1\)</span></td>
+              <td class="center">Ch. 10</td>
+            </tr>
+            <tr>
+              <td>So sánh 2 tỷ lệ <span class="math">\(\pi_1, \pi_2\)</span></td>
+              <td>2 mẫu nhị phân độc lập</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\bar{p}(1-\bar{p})\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}\)</span></td>
+              <td class="center">—</td>
+              <td class="center">Ch. 10</td>
+            </tr>
+            <tr>
+              <td>So sánh 2 phương sai</td>
+              <td>2 tổng thể chuẩn</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle F = \frac{s_1^2}{s_2^2}\)</span></td>
+              <td class="center"><span class="math">\((n_1 - 1,\; n_2 - 1)\)</span></td>
+              <td class="center">Ch. 10</td>
+            </tr>
+            <tr>
+              <td>ANOVA một yếu tố (<span class="math">\(\ge 3\)</span> nhóm)</td>
+              <td>Độc lập, chuẩn, đồng phương sai</td>
+              <td class="formula-cell"><span class="math">\(\displaystyle F = \frac{MSA}{MSW}\)</span></td>
+              <td class="center"><span class="math">\((k - 1,\; N - k)\)</span></td>
+              <td class="center">Ch. 10</td>
+            </tr>
+            <tr>
+              <td>Chi bình phương (<span class="math">\(\chi^2\)</span>) độc lập / đồng nhất</td>
+              <td>Bảng chéo <span class="math">\(r \times c,\; E_{ij} \ge 5\)</span></td>
+              <td class="formula-cell"><span class="math">\(\displaystyle \chi^2 = \sum \frac{(O_{ij} - E_{ij})^2}{E_{ij}}\)</span></td>
+              <td class="center"><span class="math">\((r - 1)(c - 1)\)</span></td>
+              <td class="center">Ch. 11</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <aside class="right-info" aria-label="Thông tin học phần" data-course-info>
+      <h2 class="info-title">THÔNG TIN HỌC PHẦN</h2>
+      <div class="info-item">
+        <span class="info-key">Mã học phần</span>
+        <span class="info-val">STAT2001</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Số tín chỉ</span>
+        <span class="info-val">3 (42 LT &middot; 3 BT/TL &middot; 90 tự học)</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Học trước</span>
+        <span class="info-val">Toán kinh tế — CALC2001</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Ngôn ngữ</span>
+        <span class="info-val">Tiếng Việt</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Học kỳ</span>
+        <span class="info-val">04/01 – 28/03/2027</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Nghỉ Tết</span>
+        <span class="info-val">01/02 – 14/02/2027</span>
+      </div>
+      <a class="drive-link-btn" href="https://drive.google.com/drive/folders/1MWsn1I62widkCYgxiBtGS6F8Mi5v9zz6" target="_blank" rel="noopener noreferrer">Mở thư mục Drive (Slides)</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      &copy; 2026&ndash;2027 Lê Thanh Nhàn &middot; Khoa Đại Cương, Trường Đại học CMC
+    </div>
+  </footer>
+</body>
+</html>

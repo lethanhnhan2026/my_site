@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kiểm tra kiến thức đầu vào học phần STAT2001 — 10 câu Xác suất – Thống kê THPT, tự chấm điểm.">
+  <meta name="author" content="Lê Thanh Nhàn">
+  <meta name="theme-color" content="#004b87">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://lethanhnhan2026.github.io/stat2001_site/teaching/stat2001/pretest.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Trang Học Liệu — Lê Thanh Nhàn">
+  <meta property="og:title" content="Kiểm tra đầu vào | STAT2001 — Thống kê trong kinh tế và kinh doanh">
+  <meta property="og:description" content="Bài chẩn đoán 10 câu Xác suất – Thống kê THPT (GDPT 2018), tự chấm điểm và giải thích đáp án chi tiết.">
+  <meta property="og:url" content="https://lethanhnhan2026.github.io/stat2001_site/teaching/stat2001/pretest.html">
+  <meta name="twitter:card" content="summary">
+  <title>Kiểm tra đầu vào | STAT2001 — Thống kê trong kinh tế và kinh doanh</title>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/be-vietnam-pro-v12-latin_vietnamese-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/be-vietnam-pro-v12-latin_vietnamese-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/lora-v37-latin_vietnamese-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script src="../../assets/vendor/katex/katex.min.js" defer></script>
+  <script src="../../assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/js/site-header.js" defer></script>
+  <script src="../../assets/js/site-course-info.js" defer></script>
+  <script src="../../assets/js/site-footer.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/modules/pretest.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <header class="masthead" data-site-header data-site-home="../../index.html" data-site-crumb="Trang chủ|../../index.html;Giảng dạy|../index.html;STAT2001">
+    <div class="masthead-inner">
+      <h1 class="course-title"><a href="../../index.html">Trang Học Liệu</a></h1>
+      <p class="course-subtitle">Lê Thanh Nhàn</p>
+      <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../../index.html">Trang chủ</a></li><li><a href="../index.html">Giảng dạy</a></li><li><span aria-current="page">STAT2001</span></li></ol></nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <nav class="left-nav" aria-label="Điều hướng học phần">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Tổng quan</a></li>
+        <li><a class="nav-link" href="syllabus.html">Đề cương</a></li>
+        <li><a class="nav-link" href="schedule.html">Lịch giảng dạy</a></li>
+        <li><a class="nav-link" href="materials.html">Tài liệu chính thức</a></li>
+        <li><a class="nav-link" href="resources.html">Tài liệu bổ trợ</a></li>
+        <li><a class="nav-link" href="pretest.html" aria-current="page">Kiểm tra đầu vào</a></li>
+        <li><a class="nav-link" href="calculator.html">Công cụ tính toán</a></li>
+      </ul>
+      <button type="button" class="print-btn" data-print>In trang này</button>
+    </nav>
+
+    <main id="main-content" class="main-col">
+      <h2 class="page-heading">Kiểm tra kiến thức đầu vào (10 câu Xác suất – Thống kê THPT)</h2>
+      <p class="prose">Bài kiểm tra ngắn (15 phút, tự chấm điểm) giúp sinh viên tự rà soát nền tảng chương trình Toán THPT (GDPT 2018) trước khi bắt đầu học phần STAT2001. Cấu trúc gồm: 4 câu trắc nghiệm một phương án đúng, 2 câu Đúng/Sai, 2 câu ghép đáp án 4 cặp và 2 câu chọn nhiều phương án đúng.</p>
+
+      <noscript>
+        <div class="notice-bar">Bài kiểm tra vẫn xem được câu hỏi khi tắt JavaScript, nhưng cần bật JavaScript để chấm điểm và hiển thị đáp án.</div>
+      </noscript>
+
+      <div id="quizProgress" class="quiz-progress" aria-live="polite"></div>
+      <div id="quizScoreBanner" class="score-banner" role="status" aria-live="polite" hidden></div>
+
+      <form id="pretestForm">
+        <h3 class="sec-heading">Phần I — Trắc nghiệm một phương án đúng (4 câu)</h3>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 1. Cho dãy số đã sắp xếp tăng dần: 5 ; 6 ; 7 ; 8 ; 9 ; 10 ; 20. Theo quy tắc <span class="math">\(1{,}5 \cdot \Delta Q\)</span>, giá trị ngoại lai (outlier) là:</legend>
+          <div class="quiz-opts">
+            <label><input type="radio" name="q1" value="A"> A. 5</label>
+            <label><input type="radio" name="q1" value="B"> B. 8</label>
+            <label><input type="radio" name="q1" value="C"> C. 10</label>
+            <label><input type="radio" name="q1" value="D"> D. 20</label>
+          </div>
+          <div class="quiz-fb" id="fb1" role="status" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 2. Bảng tần số ghép nhóm thời gian tự học (giờ) của 10 sinh viên: [2; 4): 2 ; [4; 6): 5 ; [6; 8): 3. Giá trị trung bình cộng xấp xỉ <span class="math">\(\bar{x}\)</span> bằng:</legend>
+          <div class="quiz-opts">
+            <label><input type="radio" name="q2" value="A"> A. 5,0 giờ</label>
+            <label><input type="radio" name="q2" value="B"> B. 5,2 giờ</label>
+            <label><input type="radio" name="q2" value="C"> C. 5,5 giờ</label>
+            <label><input type="radio" name="q2" value="D"> D. 6,0 giờ</label>
+          </div>
+          <div class="quiz-fb" id="fb2" role="status" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 3. Hai nhân viên tiếp cận độc lập hai khách hàng với <span class="math">\(P(A) = 0{,}6\)</span> và <span class="math">\(P(B) = 0{,}5\)</span>. Xác suất để có ít nhất một người chốt được hợp đồng là:</legend>
+          <div class="quiz-opts">
+            <label><input type="radio" name="q3" value="A"> A. 0,30</label>
+            <label><input type="radio" name="q3" value="B"> B. 0,55</label>
+            <label><input type="radio" name="q3" value="C"> C. 0,80</label>
+            <label><input type="radio" name="q3" value="D"> D. 1,10</label>
+          </div>
+          <div class="quiz-fb" id="fb3" role="status" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 4. Nhà cung cấp I chiếm 50% lượng hàng (tỷ lệ lỗi 2%), nhà cung cấp II chiếm 50% lượng hàng (tỷ lệ lỗi 6%). Lấy ngẫu nhiên một sản phẩm thấy bị lỗi. Xác suất sản phẩm lỗi đó thuộc nhà cung cấp I bằng:</legend>
+          <div class="quiz-opts">
+            <label><input type="radio" name="q4" value="A"> A. 0,01</label>
+            <label><input type="radio" name="q4" value="B"> B. 0,25</label>
+            <label><input type="radio" name="q4" value="C"> C. 0,50</label>
+            <label><input type="radio" name="q4" value="D"> D. 0,75</label>
+          </div>
+          <div class="quiz-fb" id="fb4" role="status" hidden></div>
+        </fieldset>
+
+        <h3 class="sec-heading">Phần II — Đúng / Sai (2 câu &middot; 0,25 điểm mỗi ý đúng)</h3>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 5. Xét tính Đúng hoặc Sai của các phát biểu về thống kê mô tả trong chương trình Toán THPT (GDPT 2018):</legend>
+          <table class="tf-table">
+            <tr>
+              <td>a) SGK THPT định nghĩa phương sai mẫu <span class="math">\(s^2 = \dfrac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^2\)</span>.</td>
+              <td class="tf-choice"><label><input type="radio" name="q5a" value="T"> Đúng</label> &nbsp;<label><input type="radio" name="q5a" value="F"> Sai</label></td>
+            </tr>
+            <tr>
+              <td>b) Tứ phân vị thứ hai <span class="math">\(Q_2\)</span> luôn bằng số trung vị <span class="math">\(M_e\)</span>.</td>
+              <td class="tf-choice"><label><input type="radio" name="q5b" value="T"> Đúng</label> &nbsp;<label><input type="radio" name="q5b" value="F"> Sai</label></td>
+            </tr>
+            <tr>
+              <td>c) Độ lệch chuẩn <span class="math">\(s\)</span> càng lớn thì dữ liệu càng đồng đều hơn.</td>
+              <td class="tf-choice"><label><input type="radio" name="q5c" value="T"> Đúng</label> &nbsp;<label><input type="radio" name="q5c" value="F"> Sai</label></td>
+            </tr>
+            <tr>
+              <td>d) Khoảng tứ phân vị <span class="math">\(\Delta Q\)</span> ít bị ảnh hưởng bởi giá trị ngoại lai hơn khoảng biến thiên <span class="math">\(R\)</span>.</td>
+              <td class="tf-choice"><label><input type="radio" name="q5d" value="T"> Đúng</label> &nbsp;<label><input type="radio" name="q5d" value="F"> Sai</label></td>
+            </tr>
+          </table>
+          <div class="quiz-fb" id="fb5" role="status" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 6. Cho hai biến cố A, B có <span class="math">\(0 \lt P(A), P(B) \lt 1\)</span>:</legend>
+          <table class="tf-table">
+            <tr>
+              <td>a) Nếu A và B xung khắc thì <span class="math">\(P(A \cup B) = P(A) + P(B)\)</span>.</td>
+              <td class="tf-choice"><label><input type="radio" name="q6a" value="T"> Đúng</label> &nbsp;<label><input type="radio" name="q6a" value="F"> Sai</label></td>
+            </tr>
+            <tr>
+              <td>b) Hai biến cố xung khắc thì luôn độc lập với nhau.</td>
+              <td class="tf-choice"><label><input type="radio" name="q6b" value="T"> Đúng</label> &nbsp;<label><input type="radio" name="q6b" value="F"> Sai</label></td>
+            </tr>
+            <tr>
+              <td>c) Công thức nhân xác suất tổng quát là <span class="math">\(P(A \cap B) = P(B)\,P(A \mid B)\)</span>.</td>
+              <td class="tf-choice"><label><input type="radio" name="q6c" value="T"> Đúng</label> &nbsp;<label><input type="radio" name="q6c" value="F"> Sai</label></td>
+            </tr>
+            <tr>
+              <td>d) Xác suất có điều kiện <span class="math">\(P(A \mid B)\)</span> luôn bằng <span class="math">\(P(B \mid A)\)</span>.</td>
+              <td class="tf-choice"><label><input type="radio" name="q6d" value="T"> Đúng</label> &nbsp;<label><input type="radio" name="q6d" value="F"> Sai</label></td>
+            </tr>
+          </table>
+          <div class="quiz-fb" id="fb6" role="status" hidden></div>
+        </fieldset>
+
+        <h3 class="sec-heading">Phần III — Ghép đáp án 4 cặp (2 câu &middot; 0,25 điểm mỗi cặp đúng)</h3>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 7. Ghép mỗi công thức ở cột trái với tên gọi đúng tương ứng:</legend>
+          <div class="match-row">
+            <span>1. <span class="math">\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)</span></span>
+            <select name="q7_1" aria-label="Ghép công thức 1">
+              <option value="">-- Chọn --</option>
+              <option value="A">A. Công thức xác suất toàn phần</option>
+              <option value="B">B. Phương sai mẫu ghép nhóm</option>
+              <option value="C">C. Quy tắc cộng 2 biến cố bất kỳ</option>
+              <option value="D">D. Công thức Bayes</option>
+            </select>
+          </div>
+          <div class="match-row">
+            <span>2. <span class="math">\(P(A) = P(B)P(A \mid B) + P(\overline{B})P(A \mid \overline{B})\)</span></span>
+            <select name="q7_2" aria-label="Ghép công thức 2">
+              <option value="">-- Chọn --</option>
+              <option value="A">A. Công thức xác suất toàn phần</option>
+              <option value="B">B. Phương sai mẫu ghép nhóm</option>
+              <option value="C">C. Quy tắc cộng 2 biến cố bất kỳ</option>
+              <option value="D">D. Công thức Bayes</option>
+            </select>
+          </div>
+          <div class="match-row">
+            <span>3. <span class="math">\(P(B \mid A) = \dfrac{P(B)P(A \mid B)}{P(A)}\)</span></span>
+            <select name="q7_3" aria-label="Ghép công thức 3">
+              <option value="">-- Chọn --</option>
+              <option value="A">A. Công thức xác suất toàn phần</option>
+              <option value="B">B. Phương sai mẫu ghép nhóm</option>
+              <option value="C">C. Quy tắc cộng 2 biến cố bất kỳ</option>
+              <option value="D">D. Công thức Bayes</option>
+            </select>
+          </div>
+          <div class="match-row">
+            <span>4. <span class="math">\(s^2 = \dfrac{1}{n}\sum_{i=1}^{k} m_i (c_i - \bar{x})^2\)</span></span>
+            <select name="q7_4" aria-label="Ghép công thức 4">
+              <option value="">-- Chọn --</option>
+              <option value="A">A. Công thức xác suất toàn phần</option>
+              <option value="B">B. Phương sai mẫu ghép nhóm</option>
+              <option value="C">C. Quy tắc cộng 2 biến cố bất kỳ</option>
+              <option value="D">D. Công thức Bayes</option>
+            </select>
+          </div>
+          <div class="quiz-fb" id="fb7" role="status" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 8. Ghép tình huống thực tế với công cụ thống kê – xác suất phù hợp nhất:</legend>
+          <div class="match-row">
+            <span>1. Đánh giá biến động lãi suất theo bảng phân tổ khoảng</span>
+            <select name="q8_1" aria-label="Ghép tình huống 1">
+              <option value="">-- Chọn --</option>
+              <option value="A">A. Tổ hợp C(n, k)</option>
+              <option value="B">B. Độ lệch chuẩn (s) mẫu ghép nhóm</option>
+              <option value="C">C. Công thức Bayes</option>
+              <option value="D">D. Kiểm tra outlier &amp; dùng Trung vị (Me)</option>
+            </select>
+          </div>
+          <div class="match-row">
+            <span>2. Tính xác suất giao dịch gian lận sau khi có cảnh báo đỏ</span>
+            <select name="q8_2" aria-label="Ghép tình huống 2">
+              <option value="">-- Chọn --</option>
+              <option value="A">A. Tổ hợp C(n, k)</option>
+              <option value="B">B. Độ lệch chuẩn (s) mẫu ghép nhóm</option>
+              <option value="C">C. Công thức Bayes</option>
+              <option value="D">D. Kiểm tra outlier &amp; dùng Trung vị (Me)</option>
+            </select>
+          </div>
+          <div class="match-row">
+            <span>3. Thu nhập trưởng phòng 120 triệu gây sai lệch đại diện nhóm</span>
+            <select name="q8_3" aria-label="Ghép tình huống 3">
+              <option value="">-- Chọn --</option>
+              <option value="A">A. Tổ hợp C(n, k)</option>
+              <option value="B">B. Độ lệch chuẩn (s) mẫu ghép nhóm</option>
+              <option value="C">C. Công thức Bayes</option>
+              <option value="D">D. Kiểm tra outlier &amp; dùng Trung vị (Me)</option>
+            </select>
+          </div>
+          <div class="match-row">
+            <span>4. Chọn 3 sinh viên từ 10 sinh viên không phân vai trò</span>
+            <select name="q8_4" aria-label="Ghép tình huống 4">
+              <option value="">-- Chọn --</option>
+              <option value="A">A. Tổ hợp C(n, k)</option>
+              <option value="B">B. Độ lệch chuẩn (s) mẫu ghép nhóm</option>
+              <option value="C">C. Công thức Bayes</option>
+              <option value="D">D. Kiểm tra outlier &amp; dùng Trung vị (Me)</option>
+            </select>
+          </div>
+          <div class="quiz-fb" id="fb8" role="status" hidden></div>
+        </fieldset>
+
+        <h3 class="sec-heading">Phần IV — Chọn nhiều phương án đúng (2 câu)</h3>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 9. Cho bảng tần số ghép nhóm (<span class="math">\(n = 20\)</span>): <span class="math">\([10; 20)\)</span>: 4 ; <span class="math">\([20; 30)\)</span>: 10 ; <span class="math">\([30; 40)\)</span>: 6. Chọn tất cả các phương án đúng:</legend>
+          <div class="quiz-opts">
+            <label><input type="checkbox" name="q9" value="A"> A. Giá trị đại diện của nhóm <span class="math">\([20; 30)\)</span> là 25.</label>
+            <label><input type="checkbox" name="q9" value="B"> B. Khoảng biến thiên của mẫu số liệu là <span class="math">\(R = 30\)</span>.</label>
+            <label><input type="checkbox" name="q9" value="C"> C. Nhóm chứa trung vị <span class="math">\((M_e)\)</span> là nhóm <span class="math">\([10; 20)\)</span>.</label>
+            <label><input type="checkbox" name="q9" value="D"> D. Số trung bình cộng xấp xỉ là <span class="math">\(\bar{x} = 26\)</span>.</label>
+            <label><input type="checkbox" name="q9" value="E"> E. Nhóm chứa mốt <span class="math">\((M_o)\)</span> là nhóm <span class="math">\([30; 40)\)</span>.</label>
+          </div>
+          <div class="quiz-fb" id="fb9" role="status" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item">
+          <legend class="quiz-prompt">Câu 10. Chọn tất cả các khẳng định đúng về Xác suất trong chương trình Toán THPT (GDPT 2018):</legend>
+          <div class="quiz-opts">
+            <label><input type="checkbox" name="q10" value="A"> A. <span class="math">\(P(\overline{A}) = 1 - P(A)\)</span>.</label>
+            <label><input type="checkbox" name="q10" value="B"> B. Nếu A và B độc lập thì <span class="math">\(P(A \cap B) = P(A)\,P(B)\)</span>.</label>
+            <label><input type="checkbox" name="q10" value="C"> C. Nếu A và B xung khắc (<span class="math">\(P(A), P(B) \gt 0\)</span>) thì <span class="math">\(P(A \mid B) = P(A)\)</span>.</label>
+            <label><input type="checkbox" name="q10" value="D"> D. Phân phối Nhị thức <span class="math">\(X \sim B(n, p)\)</span> có <span class="math">\(E(X) = np\)</span> và <span class="math">\(V(X) = np(1 - p)\)</span>.</label>
+            <label><input type="checkbox" name="q10" value="E"> E. Tổng xác suất các nhánh tại cùng một nút trên sơ đồ cây bằng <span class="math">\(0{,}5\)</span>.</label>
+          </div>
+          <div class="quiz-fb" id="fb10" role="status" hidden></div>
+        </fieldset>
+
+        <div class="btn-row">
+          <button type="button" class="flat-btn primary" id="gradePretestBtn">Chấm điểm</button>
+          <button type="button" class="flat-btn" id="resetPretestBtn">Làm lại</button>
+        </div>
+      </form>
+    </main>
+
+    <aside class="right-info" aria-label="Thông tin học phần" data-course-info>
+      <h2 class="info-title">THÔNG TIN HỌC PHẦN</h2>
+      <div class="info-item">
+        <span class="info-key">Mã học phần</span>
+        <span class="info-val">STAT2001</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Số tín chỉ</span>
+        <span class="info-val">3 (42 LT &middot; 3 BT/TL &middot; 90 tự học)</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Học trước</span>
+        <span class="info-val">Toán kinh tế — CALC2001</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Ngôn ngữ</span>
+        <span class="info-val">Tiếng Việt</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Học kỳ</span>
+        <span class="info-val">04/01 – 28/03/2027</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Nghỉ Tết</span>
+        <span class="info-val">01/02 – 14/02/2027</span>
+      </div>
+      <a class="drive-link-btn" href="https://drive.google.com/drive/folders/1MWsn1I62widkCYgxiBtGS6F8Mi5v9zz6" target="_blank" rel="noopener noreferrer">Mở thư mục Drive (Slides)</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer" data-site-footer>
+    <div class="footer-inner">
+      &copy; 2026&ndash;2027 Lê Thanh Nhàn &middot; Khoa Đại Cương, Trường Đại học CMC
+    </div>
+  </footer>
+</body>
+</html>

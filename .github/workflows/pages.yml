@@ -1,0 +1,134 @@
+name: Validate and deploy STAT2001 site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check custom JavaScript syntax
+        run: |
+          find assets/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Validate UTF-8, XML, internal links, and external link security
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          root = Path('.').resolve()
+          errors = []
+
+          # 1. Validate UTF-8 (no BOM) across text assets
+          for ext in ('*.html', '*.css', '*.js', '*.xml', '*.txt'):
+              for p in root.rglob(ext):
+                  if '.git' in p.parts or '.opencode' in p.parts or 'vendor' in p.parts:
+                      continue
+                  raw = p.read_bytes()
+                  if raw.startswith(b'\xef\xbb\xbf'):
+                      errors.append(f'UTF-8 BOM detected: {p.relative_to(root)}')
+                  try:
+                      raw.decode('utf-8')
+                  except UnicodeDecodeError as exc:
+                      errors.append(f'Invalid UTF-8 in {p.relative_to(root)}: {exc}')
+
+          # 2. Validate sitemap.xml
+          try:
+              ET.parse(root / 'sitemap.xml')
+          except Exception as exc:
+              errors.append(f'Invalid sitemap.xml: {exc}')
+
+          # 3. Validate HTML internal links & target="_blank" rel="noopener"
+          class LinkChecker(HTMLParser):
+              def __init__(self, file_path):
+                  super().__init__()
+                  self.file_path = file_path
+
+              def handle_starttag(self, tag, attrs):
+                  attr_map = dict(attrs)
+                  if attr_map.get('target') == '_blank':
+                      rel = (attr_map.get('rel') or '').split()
+                      if 'noopener' not in rel:
+                          errors.append(f'Missing rel="noopener" on target="_blank" in {self.file_path.relative_to(root)}')
+
+                  for key in ('href', 'src'):
+                      val = attr_map.get(key)
+                      if not val:
+                          continue
+                      if val.startswith(('http://', 'https://', 'mailto:', 'tel:', '#', 'data:', 'javascript:', '/stat2001_site/')):
+                          continue
+                      clean = val.split('#', 1)[0].split('?', 1)[0]
+                      if not clean:
+                          continue
+                      target = (self.file_path.parent / clean).resolve()
+                      if not target.exists():
+                          errors.append(f'Broken {key}="{val}" in {self.file_path.relative_to(root)}')
+
+          for html_file in sorted(root.rglob('*.html')):
+              if '.git' in html_file.parts or '.opencode' in html_file.parts:
+                  continue
+              parser = LinkChecker(html_file)
+              parser.feed(html_file.read_text(encoding='utf-8'))
+
+          if errors:
+              print('Validation failed:')
+              for err in errors:
+                  print('  -', err)
+              sys.exit(1)
+
+          print('All static site validation checks passed.')
+          PY
+
+  deploy:
+    needs: validate
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage public site files only
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html others.html teaching.html 404.html robots.txt sitemap.xml .nojekyll _site/
+          cp -r teaching assets _site/
+          if [ -d stat2001 ]; then cp -r stat2001 _site/; fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
