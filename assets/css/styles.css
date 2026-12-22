@@ -620,6 +620,10 @@ table.ocw-table tr.break-row td {
   grid-template-columns: 1fr;
 }
 
+.module-grid > .module-tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .course-block {
   margin: 18px 0 12px 0;
   padding-top: 4px;
@@ -1002,11 +1006,15 @@ table.ocw-table tr.break-row td {
 
 /* Figure / illustration block */
 .figure-block {
-  max-width: min(480px, 100%);
-  margin: 16px auto 20px auto;
-  padding: 10px;
+  max-width: min(640px, 100%);
+  margin: 14px auto 20px auto;
+  padding: 12px;
   border: 1px solid var(--line-soft);
   background-color: var(--paper);
+}
+
+.figure-link {
+  display: block;
 }
 
 .figure-block img {
@@ -1028,6 +1036,15 @@ table.ocw-table tr.break-row td {
   color: var(--muted);
   text-align: center;
 }
+
+.figure-block figcaption .figure-full-link {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 11.5px;
+}
+
 
 .chart-head {
   display: flex;
@@ -1338,11 +1355,16 @@ table.ocw-table tr.break-row td {
   .quiz-item,
   .module-tile,
   .boxplot-wrap,
+  .figure-block,
   .notice-bar,
   .summary-strip,
   table.ocw-table tr {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .figure-full-link {
+    display: none !important;
   }
 
   .boxplot-svg {

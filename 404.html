@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#004b87">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>404 — Không tìm thấy trang | Lê Thanh Nhàn</title>
-  <link rel="icon" href="/stat2001_site/assets/img/favicon.svg" type="image/svg+xml">
+  <link id="faviconLink" rel="icon" href="/my_site/assets/img/favicon.svg" type="image/svg+xml">
   <style>
     :root {
       --paper: #ffffff;
@@ -119,7 +119,7 @@
 <body>
   <header class="masthead">
     <div class="masthead-inner">
-      <h1 class="course-title"><a href="/stat2001_site/index.html" data-base-href="index.html">Trang Học Liệu</a></h1>
+      <h1 class="course-title"><a href="/my_site/index.html" data-base-href="index.html">Trang Học Liệu</a></h1>
       <p class="course-subtitle">Lê Thanh Nhàn</p>
     </div>
   </header>
@@ -132,19 +132,19 @@
     </p>
 
     <div class="link-grid">
-      <a class="link-tile" href="/stat2001_site/index.html" data-base-href="index.html">
+      <a class="link-tile" href="/my_site/index.html" data-base-href="index.html">
         <strong>Trang chủ</strong>
         <span>Giới thiệu và thông tin liên hệ</span>
       </a>
-      <a class="link-tile" href="/stat2001_site/teaching/index.html" data-base-href="teaching/index.html">
+      <a class="link-tile" href="/my_site/teaching/index.html" data-base-href="teaching/index.html">
         <strong>Giảng dạy (Teaching)</strong>
         <span>Danh sách học phần phụ trách</span>
       </a>
-      <a class="link-tile" href="/stat2001_site/teaching/stat2001/index.html" data-base-href="teaching/stat2001/index.html">
+      <a class="link-tile" href="/my_site/teaching/stat2001/index.html" data-base-href="teaching/stat2001/index.html">
         <strong>Học phần STAT2001</strong>
         <span>Thống kê trong kinh tế và kinh doanh</span>
       </a>
-      <a class="link-tile" href="/stat2001_site/teaching/stat2001/materials.html" data-base-href="teaching/stat2001/materials.html">
+      <a class="link-tile" href="/my_site/teaching/stat2001/materials.html" data-base-href="teaching/stat2001/materials.html">
         <strong>Tài liệu chính thức</strong>
         <span>Đề cương, bài tập và 10 bộ slide</span>
       </a>
@@ -159,7 +159,9 @@
 
   <script>
     (function () {
-      var prefix = location.pathname.indexOf('/stat2001_site/') === 0 ? '/stat2001_site/' : '/';
+      var prefix = location.pathname.indexOf('/my_site/') === 0 ? '/my_site/' : '/';
+      var favicon = document.getElementById('faviconLink');
+      if (favicon) favicon.setAttribute('href', prefix + 'assets/img/favicon.svg');
       document.querySelectorAll('[data-base-href]').forEach(function (el) {
         el.setAttribute('href', prefix + el.getAttribute('data-base-href'));
       });

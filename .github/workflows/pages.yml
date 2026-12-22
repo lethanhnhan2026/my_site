@@ -1,4 +1,4 @@
-name: Validate and deploy STAT2001 site to GitHub Pages
+name: Validate and deploy my_site to GitHub Pages
 
 on:
   push:
@@ -29,16 +29,16 @@ jobs:
         run: |
           find assets/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
-      - name: Validate UTF-8, XML, internal links, and external link security
+      - name: Validate UTF-8, sitemap, base URLs, internal links, and external link security
         run: |
           python3 - <<'PY'
-          import os
-          import re
           import sys
           import xml.etree.ElementTree as ET
           from html.parser import HTMLParser
           from pathlib import Path
 
+          SITE_ORIGIN = 'https://lethanhnhan2026.github.io/my_site/'
+          BASE_PATH = '/my_site/'
           root = Path('.').resolve()
           errors = []
 
@@ -55,13 +55,30 @@ jobs:
                   except UnicodeDecodeError as exc:
                       errors.append(f'Invalid UTF-8 in {p.relative_to(root)}: {exc}')
 
-          # 2. Validate sitemap.xml
+          # 2. Validate sitemap.xml and verify every URL maps to an existing HTML file
           try:
-              ET.parse(root / 'sitemap.xml')
+              tree = ET.parse(root / 'sitemap.xml')
+              ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+              locs = [el.text.strip() for el in tree.findall('.//sm:loc', ns) if el.text]
+              if not locs:
+                  errors.append('sitemap.xml contains no <loc> entries')
+              for loc in locs:
+                  if not loc.startswith(SITE_ORIGIN):
+                      errors.append(f'Unexpected sitemap origin: {loc}')
+                      continue
+                  rel = loc[len(SITE_ORIGIN):]
+                  target = root / (rel + 'index.html' if (not rel or rel.endswith('/')) else rel)
+                  if not target.exists():
+                      errors.append(f'Sitemap URL does not match any file: {loc} -> {target.relative_to(root)}')
           except Exception as exc:
               errors.append(f'Invalid sitemap.xml: {exc}')
 
-          # 3. Validate HTML internal links & target="_blank" rel="noopener"
+          # 3. Ensure robots.txt references current sitemap URL
+          robots_text = (root / 'robots.txt').read_text(encoding='utf-8')
+          if f'Sitemap: {SITE_ORIGIN}sitemap.xml' not in robots_text:
+              errors.append('robots.txt does not reference current sitemap.xml URL')
+
+          # 4. Validate HTML internal links, stale repo URLs, and target="_blank" rel="noopener"
           class LinkChecker(HTMLParser):
               def __init__(self, file_path):
                   super().__init__()
@@ -78,7 +95,9 @@ jobs:
                       val = attr_map.get(key)
                       if not val:
                           continue
-                      if val.startswith(('http://', 'https://', 'mailto:', 'tel:', '#', 'data:', 'javascript:', '/stat2001_site/')):
+                      if '/stat2001_site/' in val:
+                          errors.append(f'Stale /stat2001_site/ URL in {self.file_path.relative_to(root)}: {val}')
+                      if val.startswith(('http://', 'https://', 'mailto:', 'tel:', '#', 'data:', 'javascript:', BASE_PATH)):
                           continue
                       clean = val.split('#', 1)[0].split('?', 1)[0]
                       if not clean:
@@ -90,8 +109,11 @@ jobs:
           for html_file in sorted(root.rglob('*.html')):
               if '.git' in html_file.parts or '.opencode' in html_file.parts:
                   continue
+              text = html_file.read_text(encoding='utf-8')
+              if '/stat2001_site/' in text:
+                  errors.append(f'Stale /stat2001_site/ reference in {html_file.relative_to(root)}')
               parser = LinkChecker(html_file)
-              parser.feed(html_file.read_text(encoding='utf-8'))
+              parser.feed(text)
 
           if errors:
               print('Validation failed:')

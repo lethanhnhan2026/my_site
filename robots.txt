@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lethanhnhan2026.github.io/stat2001_site/sitemap.xml
+Sitemap: https://lethanhnhan2026.github.io/my_site/sitemap.xml

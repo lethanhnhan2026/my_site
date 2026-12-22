@@ -68,6 +68,12 @@ window.STAT2001_DATA.courses = [
         title: 'Công cụ tính toán',
         desc: 'Máy tính thống kê mô tả kèm biểu đồ hộp Boxplot và bảng tra nhanh ước lượng, kiểm định Chương 8–11.',
         href: 'stat2001/calculator.html'
+      },
+      {
+        kicker: 'Module 07',
+        title: 'Ghi chú (Notes)',
+        desc: 'Ghi chú và hình minh họa các thước đo thống kê mô tả cơ bản: Mean, Mode, Median, Standard Deviation, Variance, Range và Quartiles.',
+        href: 'stat2001/note.html'
       }
     ]
   }

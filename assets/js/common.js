@@ -74,18 +74,18 @@
     renderMath: renderMath
   });
 
-  function initCommon() {
-    renderMath(document.body);
-    document.querySelectorAll('[data-print]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        window.print();
-      });
-    });
-  }
+  document.addEventListener('click', function (event) {
+    var trigger = event.target && event.target.closest ? event.target.closest('[data-print]') : null;
+    if (trigger) {
+      window.print();
+    }
+  });
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCommon);
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMath(document.body);
+    });
   } else {
-    initCommon();
+    renderMath(document.body);
   }
 })();

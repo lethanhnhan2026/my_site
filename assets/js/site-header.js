@@ -13,6 +13,14 @@
       .replace(/'/g, '&#39;');
   }
 
+  function normalizeMarkup(html) {
+    return String(html || '')
+      .replace(/>\s+/g, '>')
+      .replace(/\s+</g, '<')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   var homeHref = mount.getAttribute('data-site-home') || 'index.html';
   var crumbAttr = mount.getAttribute('data-site-crumb');
   var crumbHtml = '';
@@ -47,7 +55,7 @@
       crumbHtml +
     '</div>';
 
-  if (mount.innerHTML.trim() !== nextHtml) {
+  if (normalizeMarkup(mount.innerHTML) !== normalizeMarkup(nextHtml)) {
     mount.innerHTML = nextHtml;
   }
 })();
